@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#160e36">
+<title>矿猫大逃亡 · 从地心跳回家</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="levels.js"></script>
+<script defer src="art.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app" data-screen="home">
+  <div id="cave"></div>
+  <canvas id="world" aria-label="矿猫向上跳跃。按住屏幕左侧或右侧控制方向，也可使用左右方向键或 A 和 D。"></canvas>
+  <header>
+    <div id="record" class="panel"><canvas class="icon" data-sprite="cup"></canvas>最佳 <strong id="best">0</strong> 层</div>
+    <div id="vitals" hidden>
+      <div id="hearts" aria-label="剩余三颗心"></div>
+      <div class="gems"><canvas class="icon" data-sprite="gem"></canvas><strong id="gems">0</strong></div>
+    </div>
+    <div class="buttons">
+      <button id="sound" class="panel square" aria-label="关闭音效"><canvas class="icon"></canvas></button>
+      <button id="info" class="panel square" aria-label="玩法说明"><canvas class="icon" data-sprite="help"></canvas></button>
+      <button id="pause" class="panel square" aria-label="暂停" hidden><canvas class="icon" data-sprite="pause"></canvas></button>
+    </div>
+  </header>
+  <section id="intro">
+    <h1><img src="assets/title.png" alt="矿猫大逃亡" draggable="false"></h1>
+    <p class="tag">从地下 <b>100</b> 层跳回地面</p>
+    <button class="primary" id="play"><i></i>开始逃生</button>
+    <div class="tips"><span id="guide"><kbd>←</kbd> <kbd>→</kbd></span> 左右移动 <em>·</em> 自动跳跃</div>
+  </section>
+  <section id="hud" hidden>
+    <div id="floor">地下 <strong id="depth">100</strong> 层</div>
+    <div id="region"></div>
+    <div id="clock">00:00</div>
+    <div id="tip"></div>
+    <div id="controls"><button aria-label="向左" id="left">◀</button><button aria-label="向右" id="right">▶</button></div>
+  </section>
+  <dialog id="modal" aria-labelledby="heading">
+    <div id="dialogBody">
+      <h2 id="heading"></h2>
+      <div id="rules">
+        <p>矿猫会自动起跳。按住屏幕左半边或右半边移动，电脑也可用 <b>← →</b> 或 <b>A D</b>。</p>
+        <p>从地下 100 层一路向上，踩到地面上的出口就能回家。</p>
+        <div id="legend"></div>
+        <p>碰到尖刺或落进岩浆会掉一颗心。三颗心用完，本局结束。</p>
+      </div>
+      <div id="result"></div>
+      <button class="primary" id="accept"></button>
+      <button id="back">返回首页</button>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>
